@@ -1,4 +1,4 @@
-Terraform's documentation doesn't include which are the possible VMs that can be created in Azure and assigned in the template as `vm_size`. Here's the full list, which is apparently linked to a region:
+Terraform's documentation doesn't include which are the possible VMs that can be created in Azure and assigned in the template as `vm_size`. Here's the full list, which is apparently linked to a region, and could only get from a debug error message of TF:
 
 ```
 Standard_B1ms
