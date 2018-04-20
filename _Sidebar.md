@@ -1,3 +1,3 @@
 * [[CloudLabs]]
 * Azure utils
-    * [[Delete several machines in one go]]
+    * [[Delete several RGs in one go]]
