@@ -27,9 +27,11 @@ Once the update is complete, the machine will restart. You can then move to the 
 ```
 # Stop and drop the new automatically created "main" cluster
 sudo pg_dropcluster 9.5 main --stop
-# Stop the Postgres service (I had to do this manually, or the next command failed)
+# Stop the Postgres service
+# (I had to do this manually, or the next command failed)
 sudo systemctl stop postgresql
-# Upgrade the old cluster, ending up with two "main" clusters (you can check with `pg_lsclusters`)
+# Upgrade the old cluster, ending up with two "main" clusters
+# (you can check with `pg_lsclusters`)
 sudo pg_upgradecluster 9.3 main
 # Remove the old cluster
 sudo pg_dropcluster 9.3 main
