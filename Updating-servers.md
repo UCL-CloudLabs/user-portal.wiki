@@ -5,7 +5,11 @@ When logging into an Azure machine with an old OS version, you will be prompted 
 - changes to configuration files for Apache (it should be safe to keep the local configuration, rather than the new version)
 - database upgrades
 
-For the latter one, some extra configuration is needed to use the new Postgres version. During the update, a message similar to this will be displayed:
+For the latter one, some extra configuration is needed to use the new Postgres version.
+
+### Updating Postgres
+
+During the update, a message similar to this will be displayed:
 
 ```
 Obsolete major version 9.3                                                                                                              
@@ -43,3 +47,13 @@ sudo pg_ctlcluster 9.5-main start
 ```
 
 Postgres should now be updated and working, which you can check with e.g. `sudo -u cloudlabs-wsgi psql -d cloudlabs`.
+
+
+### Updating the virtual environment
+If the OS update installs a new version of Python, Apache will be broken because the old code will no longer work. If this happens, you need to:
+- remove the directory holding the old virtual environment (`rm -r venv`)
+- reinstall `virtualenv` and recreate the virtual environment
+- activate it and install the requirements
+- restart Apache
+
+For more information, see the setup instructions in the repository.
