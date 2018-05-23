@@ -1,6 +1,6 @@
 Deleting RGs is a bit painful from the portal. It can be sped up with the Azure CLI a bit. 
 
-To list all machines your user has access to:
+To list all machines your user has access to (see [note below](#Working-with-multiple-subscriptions) when working with multiple subscriptions):
 
 ```
 az group list 
@@ -115,3 +115,36 @@ do
     az group delete --yes --no-wait --name $rg
 done
 ```
+
+
+### Working with multiple subscriptions
+The commands listed above will list, delete etc the resource groups within a single subscription. To see which subscriptions are available, run `az account list`. This will return something like:
+```
+[
+  {
+    "cloudName": "AzureCloud",
+    "id": "64000dc3-4bc5-402a-b303-f61c76d5b5d2",
+    "isDefault": false,
+    "name": "CloudLabs Use Cases (Azure in Open)",
+    "state": "Enabled",
+    "tenantId": "1faf88fe-a998-4c5b-93c9-210a11d9a5c2",
+    "user": {
+      "name": "cceaaag@ucl.ac.uk",
+      "type": "user"
+    }
+  },
+  {
+    "cloudName": "AzureCloud",
+    "id": "9a8485bc-3157-45d3-b80f-28738849faae",
+    "isDefault": true,
+    "name": "CloudLabs Development (Azure in Open)",
+    "state": "Enabled",
+    "tenantId": "1faf88fe-a998-4c5b-93c9-210a11d9a5c2",
+    "user": {
+      "name": "cceaaag@ucl.ac.uk",
+      "type": "user"
+    }
+  }
+]
+```
+where the currently selected subscription has `"isDefault": true` (this can also be checked with `az account show`). To select another subscription on which to perform operations, use `az account set -s <subscription name or ID>`. More information can be found [here](https://docs.microsoft.com/en-us/azure/azure-resource-manager/xplat-cli-azure-resource-manager).
