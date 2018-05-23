@@ -147,4 +147,4 @@ The commands listed above will list, delete etc the resource groups within a sin
   }
 ]
 ```
-where the currently selected subscription has `"isDefault": true` (this can also be checked with `az account show`). To select another subscription on which to perform operations, use `az account set -s <subscription name or ID>`. More information can be found [here](https://docs.microsoft.com/en-us/azure/azure-resource-manager/xplat-cli-azure-resource-manager).
+where the currently selected subscription has `"isDefault": true` (this can also be checked with `az account show`). To select another subscription on which to perform operations, use `az account set -s <subscription name or ID>`. More information can be found [here](https://docs.microsoft.com/en-us/azure/azure-resource-manager/xplat-cli-azure-resource-manager#set-subscription).
