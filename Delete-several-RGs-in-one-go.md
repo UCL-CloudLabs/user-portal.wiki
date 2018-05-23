@@ -1,6 +1,6 @@
 Deleting RGs is a bit painful from the portal. It can be sped up with the Azure CLI a bit. 
 
-To list all machines your user has access to (see [note below](#Working-with-multiple-subscriptions) when working with multiple subscriptions):
+To list all machines your user has access to (see [note below](#working-with-multiple-subscriptions) when working with multiple subscriptions):
 
 ```
 az group list 
